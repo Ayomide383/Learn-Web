@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn JavaScript - WebLearn Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0d1117] text-[#e6edf3] flex flex-col min-h-screen">
+
+<header class="border-b border-gray-800 bg-[#161b22] py-4">
+  <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+    <h1 onclick="window.location='index.html'" class="text-2xl font-bold text-[#3b82f6] cursor-pointer">🌐 WebLearn Academy</h1>
+    <a href="index.html" class="text-gray-400 hover:text-[#3b82f6]">🏠 Home</a>
+  </div>
+</header>
+
+<div class="flex flex-1">
+  <aside class="w-64 bg-[#161b22] border-r border-gray-800 hidden md:block">
+    <h2 class="text-xl font-bold px-6 py-4 border-b border-gray-800">JavaScript Lessons</h2>
+    <ul id="lessonList" class="space-y-1 p-4 text-gray-400"></ul>
+  </aside>
+
+  <main class="flex-1 p-6 overflow-auto">
+    <h2 id="lessonTitle" class="text-3xl font-bold mb-3"></h2>
+    <p id="lessonContent" class="text-gray-400 mb-5"></p>
+    <textarea id="editor" class="w-full h-60 p-3 bg-[#161b22] text-[#e6edf3] font-mono text-sm rounded-md border border-gray-700"></textarea>
+
+    <div class="flex space-x-2 mt-4">
+      <button onclick="runCode()" class="bg-[#10b981] px-4 py-2 rounded-md">▶ Run</button>
+      <button onclick="prevLesson()" class="bg-[#3b82f6] px-4 py-2 rounded-md">◀ Prev</button>
+      <button onclick="nextLesson()" class="bg-[#3b82f6] px-4 py-2 rounded-md">Next ▶</button>
+    </div>
+
+    <h3 class="text-lg font-semibold mt-6 mb-2">Result:</h3>
+    <iframe id="output" class="w-full h-80 bg-white rounded-md border border-gray-700"></iframe>
+  </main>
+</div>
+
+<footer class="text-center py-4 text-gray-500 border-t border-gray-800">
+  © 2025 WebLearn Academy — JavaScript Course
+</footer>
+
+<script>
+const lessons = [
+  {title:"Lesson 1: Introduction to JS", content:"JavaScript adds interactivity to webpages.", code:"console.log('Hello JavaScript!'); alert('Welcome to JS!');"},
+  {title:"Lesson 2: Variables", content:"Learn var, let, and const.", code:"let name = 'Ali'; console.log('Name:', name);"},
+  {title:"Lesson 3: Data Types", content:"Strings, numbers, booleans, arrays, objects.", code:"let age = 25; let isStudent = true; let skills = ['HTML','CSS','JS']; console.log(age, isStudent, skills);"},
+  {title:"Lesson 4: Functions", content:"Define and call functions.", code:"function greet(name){ return `Hello, ${name}!`; } console.log(greet('Ali'));"},
+  {title:"Lesson 5: Loops", content:"for, while loops.", code:"for(let i=1;i<=5;i++){ console.log('Count:',i); }"},
+  {title:"Lesson 6: Conditional Statements", content:"if, else if, else, switch.", code:"let num=10;if(num>5){console.log('Big');}else{console.log('Small');}"},
+  {title:"Lesson 7: DOM Manipulation", content:"Select and modify HTML elements.", code:"document.body.innerHTML += '<p style=\"color:red;\">Hello DOM!</p>'"},
+  {title:"Lesson 8: Events", content:"Handle click, input, etc.", code:"document.body.innerHTML += '<button id=\"btn\">Click Me</button>'; document.getElementById('btn').onclick = ()=>{alert('Button Clicked!');};"},
+  {title:"Lesson 9: Objects and Arrays", content:"Advanced JS structures.", code:"let person={name:'Ali',age:25}; console.log(person); let arr=[1,2,3]; arr.push(4); console.log(arr);"},
+  {title:"Lesson 10: Putting It All Together", content:"Build a small interactive example.", code:"document.body.innerHTML += '<input id=\"name\" placeholder=\"Name\"><button id=\"say\">Say Hello</button>'; document.getElementById('say').onclick=()=>{let n=document.getElementById('name').value; alert('Hello '+n);};"}
+];
+
+let current = 0;
+
+// Render sidebar
+function renderSidebar() {
+  const list = document.getElementById("lessonList");
+  list.innerHTML = lessons.map((l, i) => `
+    <li>
+      <button onclick="goToLesson(${i})" class="block w-full text-left px-3 py-2 rounded-md ${i===current?'bg-[#3b82f6] text-white':'hover:bg-[#1f2937]'}">
+        ${l.title}
+      </button>
+    </li>
+  `).join('');
+}
+
+// Load progress from localStorage
+function loadProgress() {
+  const saved = localStorage.getItem("jsLessonIndex");
+  if (saved) current = parseInt(saved);
+}
+
+// Save progress
+function saveProgress() {
+  localStorage.setItem("jsLessonIndex", current);
+}
+
+// Load a lesson
+function loadLesson() {
+  const l = lessons[current];
+  document.getElementById("lessonTitle").innerText = l.title;
+  document.getElementById("lessonContent").innerText = l.content;
+  document.getElementById("editor").value = l.code;
+  renderSidebar();
+  runCode();
+  saveProgress();
+}
+
+// Run code with console capture
+function runCode() {
+  const code = document.getElementById("editor").value;
+  const iframe = document.getElementById("output");
+  const wrapped = `
+    <script>
+      const logs = [];
+      const originalLog = console.log;
+      console.log = (...args) => { logs.push(args.map(a=>typeof a==='object'?JSON.stringify(a):a).join(' ')); originalLog.apply(console,args); };
+      try { ${code} } catch(e){ logs.push('Error: '+e.message); }
+      document.body.innerHTML = '<pre>'+logs.join('\\n')+'</pre>';
+    <\/script>
+  `;
+  iframe.srcdoc = wrapped;
+  saveProgress();
+}
+
+// Navigation
+function nextLesson(){ if(current<lessons.length-1){ current++; loadLesson(); } else { alert("🎉 JS Course Completed!"); } }
+function prevLesson(){ if(current>0){ current--; loadLesson(); } }
+function goToLesson(i){ current=i; loadLesson(); }
+
+// Initialize
+loadProgress();
+loadLesson();
+</script>
+
+</body>
+</html>

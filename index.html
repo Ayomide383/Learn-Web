@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebLearn Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2721/2721298.png">
+  <style>
+    .course-card {
+      background-color: #161b22;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: #e6edf3;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+    }
+    .course-card:hover {
+      background-color: #1f2937;
+      transform: translateY(-5px);
+      border-color: #3b82f6;
+    }
+    .progress-bar {
+      height: 6px;
+      background: #374151;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-bar span {
+      display: block;
+      height: 100%;
+      background: #3b82f6;
+      transition: width 0.6s ease;
+    }
+  </style>
+</head>
+<body class="bg-[#0d1117] text-[#e6edf3] flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="border-b border-gray-800 bg-[#161b22] py-4 sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+      <div class="flex items-center space-x-2 cursor-pointer" onclick="window.location.reload()">
+        <img src="https://cdn-icons-png.flaticon.com/512/2721/2721298.png" class="w-8 h-8">
+        <h1 class="text-2xl font-bold text-[#3b82f6]">WebLearn Academy</h1>
+      </div>
+      <nav class="space-x-6 text-gray-400 hidden md:block">
+        <a href="#" class="hover:text-[#3b82f6]">Home</a>
+        <a href="html-course.html" class="hover:text-[#3b82f6]">HTML</a>
+        <a href="css-course.html" class="hover:text-[#3b82f6]">CSS</a>
+        <a href="js-course.html" class="hover:text-[#3b82f6]">JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="text-center py-16 px-4 bg-[#0d1117]">
+    <h2 class="text-4xl sm:text-5xl font-bold mb-4 text-[#3b82f6]">Welcome Back, Developer 👋</h2>
+    <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+      Continue your journey in <span class="text-[#3b82f6]">HTML</span>, <span class="text-[#3b82f6]">CSS</span>, and <span class="text-[#3b82f6]">JavaScript</span>.
+      Track your learning progress below.
+    </p>
+  </section>
+
+  <!-- Courses -->
+  <main class="flex-1 max-w-6xl mx-auto px-4 py-10">
+    <h3 class="text-3xl font-bold mb-8 text-center">Your Courses</h3>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- HTML -->
+      <a href="html.html" class="course-card">
+        <div>
+          <h3 class="text-2xl font-bold mb-2 text-[#3b82f6]">HTML Basics</h3>
+          <p class="text-gray-400 mb-3">Learn how to structure your webpages with HTML elements and tags.</p>
+        </div>
+        <div>
+          <div class="progress-bar mb-2"><span id="htmlProgress" style="width:0%"></span></div>
+          <p class="text-sm text-gray-500" id="htmlPercent">Progress: 0%</p>
+        </div>
+      </a>
+
+      <!-- CSS -->
+      <a href="css.html" class="course-card">
+        <div>
+          <h3 class="text-2xl font-bold mb-2 text-[#10b981]">CSS Styling</h3>
+          <p class="text-gray-400 mb-3">Make your website beautiful using layouts, colors, and animations.</p>
+        </div>
+        <div>
+          <div class="progress-bar mb-2"><span id="cssProgress" style="width:0%"></span></div>
+          <p class="text-sm text-gray-500" id="cssPercent">Progress: 0%</p>
+        </div>
+      </a>
+
+      <!-- JavaScript -->
+      <a href="js.html" class="course-card">
+        <div>
+          <h3 class="text-2xl font-bold mb-2 text-[#f59e0b]">JavaScript</h3>
+          <p class="text-gray-400 mb-3">Add interactivity and dynamic behavior to your pages.</p>
+        </div>
+        <div>
+          <div class="progress-bar mb-2"><span id="jsProgress" style="width:0%"></span></div>
+          <p class="text-sm text-gray-500" id="jsPercent">Progress: 0%</p>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 border-t border-gray-800 text-gray-500">
+    <p>© 2025 WebLearn Academy. Built with ❤️ by Ayomide Taiwo for learners worldwide.</p>
+  </footer>
+
+<script>
+  function updateProgress() {
+    const totalLessons = 10; // Total lessons per course
+
+    const html = parseInt(localStorage.getItem("htmlLessonIndex") || 0);
+    const css = parseInt(localStorage.getItem("cssLessonIndex") || 0);
+    const js = parseInt(localStorage.getItem("jsLessonIndex") || 0);
+
+    const htmlPercent = Math.round(((html + 1) / totalLessons) * 100);
+    const cssPercent = Math.round(((css + 1) / totalLessons) * 100);
+    const jsPercent = Math.round(((js + 1) / totalLessons) * 100);
+
+    document.getElementById("htmlProgress").style.width = htmlPercent + "%";
+    document.getElementById("cssProgress").style.width = cssPercent + "%";
+    document.getElementById("jsProgress").style.width = jsPercent + "%";
+
+    document.getElementById("htmlPercent").innerText = `Progress: ${htmlPercent}%`;
+    document.getElementById("cssPercent").innerText = `Progress: ${cssPercent}%`;
+    document.getElementById("jsPercent").innerText = `Progress: ${jsPercent}%`;
+  }
+
+  // Optional: redirect user to last lesson on click
+  document.querySelector('a[href="html.html"]').addEventListener('click', function(e){
+    e.preventDefault();
+    const lastLesson = localStorage.getItem("htmlLessonIndex") || 0;
+    window.location.href = `html.html?lesson=${lastLesson}`;
+  });
+
+  document.querySelector('a[href="css.html"]').addEventListener('click', function(e){
+    e.preventDefault();
+    const lastLesson = localStorage.getItem("cssLessonIndex") || 0;
+    window.location.href = `css.html?lesson=${lastLesson}`;
+  });
+
+  document.querySelector('a[href="js.html"]').addEventListener('click', function(e){
+    e.preventDefault();
+    const lastLesson = localStorage.getItem("jsLessonIndex") || 0;
+    window.location.href = `js.html?lesson=${lastLesson}`;
+  });
+
+  updateProgress();
+</script>
+</body>
+</html>

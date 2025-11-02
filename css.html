@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn CSS - WebLearn Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0d1117] text-[#e6edf3] flex flex-col min-h-screen">
+<header class="border-b border-gray-800 bg-[#161b22] py-4">
+  <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+    <h1 onclick="window.location='index.html'" class="text-2xl font-bold text-[#3b82f6] cursor-pointer">🌐 WebLearn Academy</h1>
+    <a href="index.html" class="text-gray-400 hover:text-[#3b82f6]">🏠 Home</a>
+  </div>
+</header>
+
+<div class="flex flex-1">
+  <aside class="w-64 bg-[#161b22] border-r border-gray-800 hidden md:block">
+    <h2 class="text-xl font-bold px-6 py-4 border-b border-gray-800">CSS Lessons</h2>
+    <ul id="lessonList" class="space-y-1 p-4 text-gray-400"></ul>
+  </aside>
+
+  <main class="flex-1 p-6 overflow-auto">
+    <h2 id="lessonTitle" class="text-3xl font-bold mb-3"></h2>
+    <p id="lessonContent" class="text-gray-400 mb-5"></p>
+    <textarea id="editor" class="w-full h-60 p-3 bg-[#161b22] text-[#e6edf3] font-mono text-sm rounded-md border border-gray-700"></textarea>
+
+    <div class="flex space-x-2 mt-4">
+      <button onclick="runCode()" class="bg-[#10b981] px-4 py-2 rounded-md">▶ Run</button>
+      <button onclick="prevLesson()" class="bg-[#3b82f6] px-4 py-2 rounded-md">◀ Prev</button>
+      <button onclick="nextLesson()" class="bg-[#3b82f6] px-4 py-2 rounded-md">Next ▶</button>
+    </div>
+
+    <h3 class="text-lg font-semibold mt-6 mb-2">Result:</h3>
+    <iframe id="output" class="w-full h-80 bg-white rounded-md border border-gray-700"></iframe>
+  </main>
+</div>
+
+<footer class="text-center py-4 text-gray-500 border-t border-gray-800">
+  © 2025 WebLearn Academy — CSS Course
+</footer>
+
+<script>
+const lessons = [
+  {title:"Lesson 1: Introduction to CSS", content:"CSS (Cascading Style Sheets) is used to style HTML elements.", code:"<style>\np { color: blue; }\n</style>\n<p>Hello CSS!</p>"},
+  {title:"Lesson 2: Colors and Backgrounds", content:"Change text color, background color, and more.", code:"<style>\nbody { background-color: lightgray; }\nh1 { color: green; }\n</style>\n<h1>Styled Heading</h1>"},
+  {title:"Lesson 3: Fonts and Text", content:"Control font type, size, and alignment.", code:"<style>\np { font-size: 20px; font-family: Arial; text-align: center; }\n</style>\n<p>Beautiful Text Example</p>"},
+  {title:"Lesson 4: Box Model", content:"All HTML elements are boxes with margin, border, padding, content.", code:"<style>\ndiv { width: 150px; padding: 20px; border: 2px solid red; margin: 20px; }\n</style>\n<div>Box Model Example</div>"},
+  {title:"Lesson 5: Flexbox Layout", content:"Design flexible responsive layout structures.", code:"<style>\n.container { display: flex; gap: 10px; }\n.box { flex: 1; background: skyblue; padding: 20px; text-align: center; }\n</style>\n<div class='container'><div class='box'>1</div><div class='box'>2</div><div class='box'>3</div></div>"},
+  {title:"Lesson 6: Grid Layout", content:"Create 2D layouts with CSS Grid.", code:"<style>\n.container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }\n.box { background: lightcoral; padding: 20px; text-align: center; }\n</style>\n<div class='container'><div class='box'>A</div><div class='box'>B</div><div class='box'>C</div><div class='box'>D</div></div>"},
+  {title:"Lesson 7: Positioning", content:"Use relative, absolute, and fixed positions.", code:"<style>\n.box { width: 100px; height: 100px; background: yellow; position: relative; top: 20px; left: 20px; }\n</style>\n<div class='box'>Move Me</div>"},
+  {title:"Lesson 8: Transitions and Animations", content:"Add smooth transitions and animations.", code:"<style>\n.box { width: 100px; height: 100px; background: purple; transition: all 0.5s; }\n.box:hover { transform: rotate(45deg); }\n</style>\n<div class='box'></div>"},
+  {title:"Lesson 9: Pseudo-classes and Pseudo-elements", content:"Style elements based on state.", code:"<style>\na:hover { color: red; }\np::first-letter { font-size: 2em; color: orange; }\n</style>\n<a href='#'>Hover me</a>\n<p>Hello World!</p>"},
+  {title:"Lesson 10: Responsive Design", content:"Make your site responsive with media queries.", code:"<style>\n@media (max-width: 600px) { body { background: lightblue; } }\n</style>\n<p>Resize the window to see changes.</p>"}
+];
+
+let current=0;
+function renderSidebar(){document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>`<li><button onclick="goToLesson(${i})" class="block w-full text-left px-3 py-2 rounded-md ${i===current?'bg-[#3b82f6] text-white':'hover:bg-[#1f2937]'}">${l.title}</button></li>`).join('');}
+function loadProgress(){const saved=localStorage.getItem("cssLessonIndex");if(saved)current=parseInt(saved);}
+function saveProgress(){localStorage.setItem("cssLessonIndex",current);}
+function loadLesson(){const l=lessons[current];document.getElementById("lessonTitle").innerText=l.title;document.getElementById("lessonContent").innerText=l.content;document.getElementById("editor").value=l.code;renderSidebar();runCode();saveProgress();}
+function runCode(){document.getElementById("output").srcdoc=document.getElementById("editor").value;saveProgress();}
+function nextLesson(){if(current<lessons.length-1){current++;loadLesson();}else{alert("🎉 CSS Course Completed!");}}
+function prevLesson(){if(current>0){current--;loadLesson();}}
+function goToLesson(i){current=i;loadLesson();}
+loadProgress();loadLesson();
+</script>
+</body>
+</html>

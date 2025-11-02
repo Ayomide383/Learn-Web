@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn HTML - WebLearn Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0d1117] text-[#e6edf3] flex flex-col min-h-screen">
+<header class="border-b border-gray-800 bg-[#161b22] py-4">
+  <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+    <h1 onclick="window.location='index.html'" class="text-2xl font-bold text-[#3b82f6] cursor-pointer">🌐 WebLearn Academy</h1>
+    <a href="index.html" class="text-gray-400 hover:text-[#3b82f6]">🏠 Home</a>
+  </div>
+</header>
+
+<div class="flex flex-1">
+  <aside class="w-64 bg-[#161b22] border-r border-gray-800 hidden md:block">
+    <h2 class="text-xl font-bold px-6 py-4 border-b border-gray-800">HTML Lessons</h2>
+    <ul id="lessonList" class="space-y-1 p-4 text-gray-400"></ul>
+  </aside>
+
+  <main class="flex-1 p-6 overflow-auto">
+    <h2 id="lessonTitle" class="text-3xl font-bold mb-3"></h2>
+    <p id="lessonContent" class="text-gray-400 mb-5"></p>
+    <textarea id="editor" class="w-full h-60 p-3 bg-[#161b22] text-[#e6edf3] font-mono text-sm rounded-md border border-gray-700"></textarea>
+
+    <div class="flex space-x-2 mt-4">
+      <button onclick="runCode()" class="bg-[#10b981] px-4 py-2 rounded-md">▶ Run</button>
+      <button onclick="prevLesson()" class="bg-[#3b82f6] px-4 py-2 rounded-md">◀ Prev</button>
+      <button onclick="nextLesson()" class="bg-[#3b82f6] px-4 py-2 rounded-md">Next ▶</button>
+    </div>
+
+    <h3 class="text-lg font-semibold mt-6 mb-2">Result:</h3>
+    <iframe id="output" class="w-full h-80 bg-white rounded-md border border-gray-700"></iframe>
+  </main>
+</div>
+
+<footer class="text-center py-4 text-gray-500 border-t border-gray-800">
+  © 2025 WebLearn Academy — HTML Course
+</footer>
+
+<script>
+const lessons = [
+  { title: "Lesson 1: Introduction to HTML", content: "HTML (HyperText Markup Language) is the standard for creating webpages.", code: "<h1>Hello HTML!</h1><p>This is a paragraph.</p>" },
+  { title: "Lesson 2: Headings and Paragraphs", content: "HTML provides headings (h1–h6) and paragraph tags.", code: "<h1>Main Heading</h1><h3>Subheading</h3><p>This is a paragraph.</p>" },
+  { title: "Lesson 3: Lists", content: "You can use <ul> for unordered lists and <ol> for ordered lists.", code: "<ul><li>HTML</li><li>CSS</li></ul><ol><li>First</li><li>Second</li></ol>" },
+  { title: "Lesson 4: Links and Images", content: "Use <a> for links and <img> for images.", code: "<a href='https://example.com'>Visit Example</a><br><img src='https://via.placeholder.com/100'>" },
+  { title: "Lesson 5: Tables", content: "Tables help organize data.", code: "<table border='1'><tr><th>Name</th><th>Age</th></tr><tr><td>Ali</td><td>21</td></tr></table>" },
+  { title: "Lesson 6: Forms", content: "Forms collect user input.", code: "<form><input type='text' placeholder='Name'><button>Submit</button></form>" },
+  { title: "Lesson 7: Semantic HTML", content: "Semantic tags add meaning to structure.", code: "<header>Header</header><main>Main</main><footer>Footer</footer>" },
+  { title: "Lesson 8: Multimedia", content: "Add video and audio content.", code: "<video controls width='200'><source src='sample.mp4'></video>" },
+  { title: "Lesson 9: HTML Attributes", content: "Attributes provide additional information.", code: "<p title='Tooltip Example'>Hover over me!</p>" },
+  { title: "Lesson 10: Putting It All Together", content: "Let’s build a small webpage.", code: "<h1>My Web Page</h1><p>Welcome!</p><img src='https://via.placeholder.com/150'>" }
+];
+
+let current = 0;
+function renderSidebar() {
+  document.getElementById("lessonList").innerHTML = lessons.map((l,i)=>
+    `<li><button onclick="goToLesson(${i})" class="block w-full text-left px-3 py-2 rounded-md ${i===current?'bg-[#3b82f6] text-white':'hover:bg-[#1f2937]'}">${l.title}</button></li>`
+  ).join('');
+}
+function loadProgress(){const saved=localStorage.getItem("htmlLessonIndex");if(saved)current=parseInt(saved);}
+function saveProgress(){localStorage.setItem("htmlLessonIndex",current);}
+function loadLesson(){const l=lessons[current];document.getElementById("lessonTitle").innerText=l.title;document.getElementById("lessonContent").innerText=l.content;document.getElementById("editor").value=l.code;renderSidebar();runCode();saveProgress();}
+function runCode(){document.getElementById("output").srcdoc=document.getElementById("editor").value;saveProgress();}
+function nextLesson(){if(current<lessons.length-1){current++;loadLesson();}else{alert("🎉 HTML Course Completed!");}}
+function prevLesson(){if(current>0){current--;loadLesson();}}
+function goToLesson(i){current=i;loadLesson();}
+loadProgress();loadLesson();
+</script>
+</body>
+</html>
